@@ -42,4 +42,8 @@ public class Main extends Game {
     public static void setMain(Main main) {
         Main.main = main;
     }
+
+    public static void setBatch(SpriteBatch batch) {
+        Main.batch = batch;
+    }
 }
