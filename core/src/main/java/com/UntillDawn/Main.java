@@ -1,6 +1,7 @@
 package com.UntillDawn;
 
 import com.badlogic.gdx.ApplicationAdapter;
+import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
@@ -8,12 +9,14 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
-public class Main extends ApplicationAdapter {
-    private SpriteBatch batch;
+public class Main extends Game {
+    private static Main main;
+    private  static SpriteBatch batch;
     private Texture image;
 
     @Override
     public void create() {
+        main = this;
         batch = new SpriteBatch();
         image = new Texture("libgdx.png");
     }
@@ -30,5 +33,13 @@ public class Main extends ApplicationAdapter {
     public void dispose() {
         batch.dispose();
         image.dispose();
+    }
+
+    public static Main getMain() {
+        return main;
+    }
+
+    public static void setMain(Main main) {
+        Main.main = main;
     }
 }
