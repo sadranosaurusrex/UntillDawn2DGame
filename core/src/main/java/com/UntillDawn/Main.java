@@ -13,6 +13,7 @@ public class Main extends Game {
     private static Main main;
     private  static SpriteBatch batch;
     private Texture image;
+    private static int x = 0, y = 0;
 
     @Override
     public void create() {
@@ -25,8 +26,12 @@ public class Main extends Game {
     public void render() {
         ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
         batch.begin();
-        batch.draw(image, 140, 210);
+        batch.draw(image, x, y);
         batch.end();
+
+        if (Gdx.input.isButtonPressed(1)) {
+            x++; y++;
+        }
     }
 
     @Override
