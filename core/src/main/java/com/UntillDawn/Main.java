@@ -1,54 +1,40 @@
 package com.UntillDawn;
 
-import com.badlogic.gdx.ApplicationAdapter;
+import com.UntillDawn.Models.GameAssetManager;
+import com.UntillDawn.View.MainMenu;
 import com.badlogic.gdx.Game;
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.GL20;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.utils.ScreenUtils;
 
-/** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class Main extends Game {
-    private static Main main;
-    private  static SpriteBatch batch;
-    private Texture image;
-    private static int x = 0, y = 0;
+    private static Main instance;
+    private static SpriteBatch batch;
 
     @Override
     public void create() {
-        main = this;
+        instance = this;
         batch = new SpriteBatch();
-        image = new Texture("libgdx.png");
+
+        GameAssetManager.load(); // optional: load skin/fonts/etc here
+        setScreen(new MainMenu(this));
     }
 
     @Override
     public void render() {
-        ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
-        batch.begin();
-        batch.draw(image, x, y);
-        batch.end();
-
-        if (Gdx.input.isButtonPressed(1)) {
-            x++; y++;
-        }
+        super.render(); // delegates to current screen (e.g., MainMenu)
     }
 
     @Override
     public void dispose() {
         batch.dispose();
-        image.dispose();
+        if (getScreen() != null) getScreen().dispose();
+        GameAssetManager.dispose(); // optional if you load assets
     }
 
-    public static Main getMain() {
-        return main;
+    public static Main getInstance() {
+        return instance;
     }
 
-    public static void setMain(Main main) {
-        Main.main = main;
-    }
-
-    public static void setBatch(SpriteBatch batch) {
-        Main.batch = batch;
+    public static SpriteBatch getBatch() {
+        return batch;
     }
 }
