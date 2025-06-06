@@ -24,6 +24,10 @@ public class SigninMenu implements Screen {
 
     @Override
     public void show() {
+        if (GameAssetManager.skin == null) {
+            GameAssetManager.load(); // Ensure skin is loaded
+        }
+
         stage = new Stage(new ScreenViewport());
         Gdx.input.setInputProcessor(stage);
 
@@ -33,7 +37,6 @@ public class SigninMenu implements Screen {
         table.setFillParent(true);
         table.center();
 
-        // Input Fields
         TextField usernameField = new TextField("", skin);
         usernameField.setMessageText("Enter Username");
 
@@ -45,37 +48,24 @@ public class SigninMenu implements Screen {
         TextField securityAnswerField = new TextField("", skin);
         securityAnswerField.setMessageText("Your favorite color?");
 
-        // Buttons
         TextButton loginButton = new TextButton("Login", skin);
         TextButton registerButton = new TextButton("Register", skin);
         TextButton recoverPasswordButton = new TextButton("Recover Password", skin);
         TextButton guestLoginButton = new TextButton("Continue as Guest", skin);
         TextButton exitButton = new TextButton("Exit", skin);
 
-        // Message Label
         Label messageLabel = new Label("", skin);
         messageLabel.setColor(Color.RED);
 
-        // Register Button Handlers
         controller.registerLoginButton(
             loginButton, usernameField, passwordField, securityAnswerField, messageLabel, game
         );
 
-        controller.registerSignupButton(
-            registerButton, game
-        );
-
-        controller.registerRecoverPasswordButton(
-            recoverPasswordButton, usernameField, securityAnswerField, messageLabel
-        );
-
-        controller.registerGuestLoginButton(
-            guestLoginButton, game
-        );
-
+        controller.registerSignupButton(registerButton, game);
+        controller.registerRecoverPasswordButton(recoverPasswordButton, usernameField, securityAnswerField, messageLabel);
+        controller.registerGuestLoginButton(guestLoginButton, game);
         controller.registerExitButton(exitButton);
 
-        // Layout
         table.add(new Label("Sign In", skin, "title")).padBottom(20).row();
         table.add(usernameField).width(300).pad(10).row();
         table.add(passwordField).width(300).pad(10).row();

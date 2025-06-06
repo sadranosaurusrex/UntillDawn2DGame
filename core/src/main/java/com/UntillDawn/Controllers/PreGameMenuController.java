@@ -1,6 +1,7 @@
 package com.UntillDawn.Controllers;
 
 import com.UntillDawn.Main;
+import com.UntillDawn.View.GameScreen;
 import com.UntillDawn.View.GameplayScreen; // replace with your real gameplay screen
 import com.badlogic.gdx.scenes.scene2d.ui.CheckBox;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
@@ -45,7 +46,7 @@ public class PreGameMenuController {
             System.out.println("Duration Selection: " + gameDurationSelectionEnabled);
 
             // Proceed to next screen
-            //game.setScreen(new GameplayScreen(game)); // replace with your actual screen class
+            game.setScreen(new GameScreen(game)); // replace with your actual screen class
             return false;
         });
     }

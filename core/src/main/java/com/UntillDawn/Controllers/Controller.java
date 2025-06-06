@@ -1,5 +1,7 @@
 package com.UntillDawn.Controllers;
 
+import com.UntillDawn.Main;
+import com.UntillDawn.View.MainMenu;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
@@ -10,6 +12,15 @@ public class Controller {
         exitButton.addListener(new ClickListener() {
             public void clicked(InputEvent event, float x, float y) {
                 Gdx.app.exit();
+            }
+        });
+    }
+
+    public void registerGuestLoginButton(TextButton guestLoginButton, Main game) {
+        guestLoginButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                game.setScreen(new MainMenu(game)); // ← this line
             }
         });
     }

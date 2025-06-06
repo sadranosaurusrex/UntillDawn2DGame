@@ -2,8 +2,6 @@ package com.UntillDawn.View;
 
 import com.UntillDawn.Main;
 import com.UntillDawn.Models.GameAssetManager;
-import com.UntillDawn.Models.GameScreen;
-import com.UntillDawn.View.GameMenu;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.scenes.scene2d.Stage;
