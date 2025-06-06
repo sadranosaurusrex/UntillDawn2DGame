@@ -51,6 +51,7 @@ public class SigninMenu implements Screen {
         TextButton loginButton = new TextButton("Login", skin);
         TextButton registerButton = new TextButton("Register", skin);
         TextButton recoverPasswordButton = new TextButton("Recover Password", skin);
+        TextButton changePasswordButton = new TextButton("Change Password", skin);
         TextButton guestLoginButton = new TextButton("Continue as Guest", skin);
         TextButton exitButton = new TextButton("Exit", skin);
 
@@ -65,6 +66,7 @@ public class SigninMenu implements Screen {
         controller.registerRecoverPasswordButton(recoverPasswordButton, usernameField, securityAnswerField, messageLabel);
         controller.registerGuestLoginButton(guestLoginButton, game);
         controller.registerExitButton(exitButton);
+        controller.registerChangePasswordButton(changePasswordButton, game);
 
         table.add(new Label("Sign In", skin, "title")).padBottom(20).row();
         table.add(usernameField).width(300).pad(10).row();
@@ -73,6 +75,7 @@ public class SigninMenu implements Screen {
         table.add(loginButton).pad(10).row();
         table.add(registerButton).pad(10).row();
         table.add(recoverPasswordButton).pad(10).row();
+        table.add(changePasswordButton).pad(10).row();
         table.add(guestLoginButton).pad(10).row();
         table.add(exitButton).pad(10).row();
         table.add(messageLabel).padTop(20).row();

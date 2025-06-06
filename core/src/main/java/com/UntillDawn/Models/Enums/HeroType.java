@@ -13,6 +13,10 @@ public enum HeroType {
         this.name = name;
     }
 
+    public String getName() {
+        return name;
+    }
+
     public String getTexturePath() {
         return texturePath;
     }

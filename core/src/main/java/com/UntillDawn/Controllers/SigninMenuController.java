@@ -2,6 +2,8 @@ package com.UntillDawn.Controllers;
 
 import com.UntillDawn.Main;
 import com.UntillDawn.Models.Profile;
+import com.UntillDawn.View.ChangePasswordScreen;
+import com.UntillDawn.View.MainMenu;
 import com.UntillDawn.View.PreGameMenu;
 import com.UntillDawn.View.SignupMenu;
 import com.badlogic.gdx.Gdx;
@@ -50,7 +52,7 @@ public class SigninMenuController extends Controller {
                 }
 
                 // Proceed to game if login is successful
-                game.setScreen(new PreGameMenu(game));
+                game.setScreen(new MainMenu(game));
             }
         });
     }
@@ -76,7 +78,7 @@ public class SigninMenuController extends Controller {
                 String username = usernameField.getText().trim();
                 String answer = securityAnswerField.getText().trim().toLowerCase();
 
-                FileHandle userFile = Gdx.files.local("users/" + username + ".json");
+                FileHandle userFile = Gdx.files.local("profiles/" + username + ".json");
                 if (!userFile.exists()) {
                     messageLabel.setText("User not found.");
                     return;
@@ -94,20 +96,20 @@ public class SigninMenuController extends Controller {
         });
     }
 
-    public void registerGuestLoginButton(TextButton guestLoginButton, Main game) {
-        guestLoginButton.addListener(new ClickListener() {
-            @Override
-            public void clicked(InputEvent event, float x, float y) {
-                game.setScreen(new PreGameMenu(game));
-            }
-        });
-    }
-
     public void registerExitButton(TextButton exitButton) {
         exitButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 Gdx.app.exit();
+            }
+        });
+    }
+
+    public void registerChangePasswordButton(TextButton changePasswordButton, Main game) {
+        changePasswordButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                game.setScreen(new ChangePasswordScreen(game));
             }
         });
     }

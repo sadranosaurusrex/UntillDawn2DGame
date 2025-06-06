@@ -1,8 +1,7 @@
 package com.UntillDawn.Controllers;
 
 import com.UntillDawn.Main;
-import com.UntillDawn.View.PreGameMenu;
-import com.UntillDawn.View.SigninMenu;
+import com.UntillDawn.View.*;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
@@ -22,7 +21,7 @@ public class MainMenuController extends Controller {
     public void registerSettingsButton(TextButton settingsButton, Main game) {
         settingsButton.addListener(new ClickListener() {
             public void clicked(InputEvent event, float x, float y) {
-//                game.setScreen(new SettingsMenu(game));
+                game.setScreen(new SettingMenu(game));
             }
         });
     }
@@ -40,9 +39,19 @@ public class MainMenuController extends Controller {
     }
 
     public void registerProfileButton(TextButton profileButton, Main game) {
+        profileButton.addListener(new ClickListener() {
+            public void clicked(InputEvent event, float x, float y) {
+                game.setScreen(new ProfileMenu(game));
+            }
+        });
     }
 
     public void registerScoreboardButton(TextButton scoreboardButton, Main game) {
+        scoreboardButton.addListener(new ClickListener() {
+            public void clicked(InputEvent event, float x, float y) {
+                game.setScreen(new Scoreboard(game));
+            }
+        });
     }
 
     public void registerHintButton(TextButton hintButton, Main game) {

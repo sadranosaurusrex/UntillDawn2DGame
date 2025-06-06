@@ -4,6 +4,7 @@ import com.UntillDawn.Main;
 import com.UntillDawn.Models.Enums.HeroType;
 import com.UntillDawn.Models.Profile;
 import com.UntillDawn.View.PreGameMenu;
+import com.UntillDawn.View.SigninMenu;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
@@ -52,7 +53,7 @@ public class SignupMenuController extends Controller {
                 }
                 profileFile.writeString(gson.toJson(profile), false);
 
-                game.setScreen(new PreGameMenu(game));
+                game.setScreen(new SigninMenu(game));
             }
         });
     }
@@ -71,15 +72,6 @@ public class SignupMenuController extends Controller {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 game.setScreen(new com.UntillDawn.View.SigninMenu(game));
-            }
-        });
-    }
-
-    public void registerGuestLoginButton(TextButton guestButton, Main game) {
-        guestButton.addListener(new ClickListener() {
-            @Override
-            public void clicked(InputEvent event, float x, float y) {
-                game.setScreen(new PreGameMenu(game));
             }
         });
     }

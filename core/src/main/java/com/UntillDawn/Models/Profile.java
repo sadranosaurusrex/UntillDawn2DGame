@@ -8,6 +8,7 @@ public class Profile {
     public String securityWord;
     public String heroName;
     public String heroTexture;
+    public int score = 0;
 
     // Required no-arg constructor for libGDX Json
     public Profile() {
