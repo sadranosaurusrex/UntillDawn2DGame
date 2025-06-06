@@ -1,19 +1,20 @@
 package com.UntillDawn.Controllers;
 
 import com.UntillDawn.Main;
+import com.UntillDawn.View.PreGameMenu;
+import com.UntillDawn.View.SigninMenu;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 
-public class MainMenuController {
+public class MainMenuController extends Controller {
 
     public void registerPlayButton(TextButton playButton, Main game) {
         playButton.addListener(new ClickListener() {
             public void clicked(InputEvent event, float x, float y) {
-
-//                game.setScreen(new GameScreen(game));
+                game.setScreen(new PreGameMenu(game));
             }
         });
     }
@@ -26,13 +27,7 @@ public class MainMenuController {
         });
     }
 
-    public void registerExitButton(TextButton exitButton) {
-        exitButton.addListener(new ClickListener() {
-            public void clicked(InputEvent event, float x, float y) {
-                Gdx.app.exit();
-            }
-        });
-    }
+
 
     public void checkKeyboardInput(Main game) {
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
@@ -42,5 +37,25 @@ public class MainMenuController {
         if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
             Gdx.app.exit();
         }
+    }
+
+    public void registerProfileButton(TextButton profileButton, Main game) {
+    }
+
+    public void registerScoreboardButton(TextButton scoreboardButton, Main game) {
+    }
+
+    public void registerHintButton(TextButton hintButton, Main game) {
+    }
+
+    public void registerContinueButton(TextButton continueButton, Main game) {
+    }
+
+    public void registerLogoutButton(TextButton logoutButton, Main game) {
+        logoutButton.addListener(new ClickListener() {
+            public void clicked(InputEvent event, float x, float y) {
+                game.setScreen(new SigninMenu(game));
+            }
+        });
     }
 }

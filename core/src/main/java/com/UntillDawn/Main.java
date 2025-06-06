@@ -2,6 +2,7 @@ package com.UntillDawn;
 
 import com.UntillDawn.Models.GameAssetManager;
 import com.UntillDawn.View.MainMenu;
+import com.UntillDawn.View.SigninMenu;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
@@ -15,7 +16,7 @@ public class Main extends Game {
         batch = new SpriteBatch();
 
         GameAssetManager.load(); // optional: load skin/fonts/etc here
-        setScreen(new MainMenu(this));
+        setScreen(new SigninMenu(instance));
     }
 
     @Override

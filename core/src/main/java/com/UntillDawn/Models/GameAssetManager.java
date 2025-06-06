@@ -8,7 +8,7 @@ public class GameAssetManager {
     public static Skin skin;
 
     public static void load() {
-        skin = new Skin(Gdx.files.internal("skins/biological-attack/skin/biological-attack-ui.json"));
+        skin = new Skin(Gdx.files.internal("skins/pixthulhu/skin/pixthulhu-ui.json"));
     }
 
     public static void dispose() {

@@ -26,26 +26,49 @@ public class MainMenu implements Screen {
         stage = new Stage(new ScreenViewport());
         Gdx.input.setInputProcessor(stage);
 
-//        if (GameAssetManager.skin != null) {
-        skin = new Skin(Gdx.files.internal("skins/pixthulhu/skin/pixthulhu-ui.json")); // assume skin is loaded globally and not null
-//        }
+        skin = GameAssetManager.skin;
 
         Table table = new Table(skin);
         table.setFillParent(true);
         table.center();
 
-        TextButton playButton = new TextButton("Play", skin);
+        // Create Buttons
+        TextButton playButton = new TextButton("Pre-Game Menu", skin);
+        TextButton profileButton = new TextButton("Profile", skin);
         TextButton settingsButton = new TextButton("Settings", skin);
-        TextButton exitButton = new TextButton("Exit", skin);
+        TextButton scoreboardButton = new TextButton("Scoreboard", skin);
+        TextButton hintButton = new TextButton("Hint Menu", skin);
+        TextButton continueButton = new TextButton("Continue", skin);
+        TextButton logoutButton = new TextButton("Logout", skin);
 
-        // Register listeners via controller
+
+        // Labels for username and score
+        Label usernameLabel = new Label("Username: Guest", skin);
+        Label scoreLabel = new Label("Score: 0", skin);
+
+        // Optional: user avatar placeholder
+        //Image avatar = new Image(skin, "default-avatar"); // requires region in your atlas
+
+        // Register listeners
         controller.registerPlayButton(playButton, game);
         controller.registerSettingsButton(settingsButton, game);
-        controller.registerExitButton(exitButton);
+        controller.registerLogoutButton(logoutButton, game);
+        controller.registerProfileButton(profileButton, game);
+        controller.registerScoreboardButton(scoreboardButton, game);
+        controller.registerHintButton(hintButton, game);
+        controller.registerContinueButton(continueButton, game);
 
+        // Layout
+        //table.add(avatar).pad(10).row(); // avatar
+        table.add(usernameLabel).pad(5).row(); // username
+        table.add(scoreLabel).pad(5).row(); // score
         table.add(playButton).pad(10).row();
+        table.add(continueButton).pad(10).row();
+        table.add(profileButton).pad(10).row();
         table.add(settingsButton).pad(10).row();
-        table.add(exitButton).pad(10).row();
+        table.add(scoreboardButton).pad(10).row();
+        table.add(hintButton).pad(10).row();
+        table.add(logoutButton).pad(10).row();
 
         stage.addActor(table);
     }
@@ -70,7 +93,6 @@ public class MainMenu implements Screen {
 
     @Override public void dispose() {
         stage.dispose();
-        skin.dispose();
-        // Do not dispose skin if it's reused across screens
+        // Don’t dispose skin here if it’s shared
     }
 }
