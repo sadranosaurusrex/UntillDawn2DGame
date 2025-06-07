@@ -9,6 +9,8 @@ public class Profile {
     public String heroName;
     public String heroTexture;
     public int score = 0;
+    public int kills = 0;
+    public float survivalTime = 0f;
 
     // Required no-arg constructor for libGDX Json
     public Profile() {

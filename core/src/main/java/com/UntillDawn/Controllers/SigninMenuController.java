@@ -52,6 +52,7 @@ public class SigninMenuController extends Controller {
                 }
 
                 // Proceed to game if login is successful
+                game.setProfile(profile);
                 game.setScreen(new MainMenu(game));
             }
         });
@@ -92,15 +93,6 @@ public class SigninMenuController extends Controller {
                 } else {
                     messageLabel.setText("Your password: " + profile.password);
                 }
-            }
-        });
-    }
-
-    public void registerExitButton(TextButton exitButton) {
-        exitButton.addListener(new ClickListener() {
-            @Override
-            public void clicked(InputEvent event, float x, float y) {
-                Gdx.app.exit();
             }
         });
     }

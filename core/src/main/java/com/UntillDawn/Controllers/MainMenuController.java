@@ -55,9 +55,22 @@ public class MainMenuController extends Controller {
     }
 
     public void registerHintButton(TextButton hintButton, Main game) {
+        hintButton.addListener(new ClickListener() {
+            public void clicked(InputEvent event, float x, float y) {
+                game.setScreen(new HintMenu(game));
+            }
+        });
     }
 
     public void registerContinueButton(TextButton continueButton, Main game) {
+        continueButton.addListener(new ClickListener() {
+            public void clicked(InputEvent event, float x, float y) {
+                if (game.getGameScreen() == null) {
+                    game.prepareNewGame(new GameScreen(game));
+                }
+                game.setScreen(game.getGameScreen());
+            }
+        });
     }
 
     public void registerLogoutButton(TextButton logoutButton, Main game) {

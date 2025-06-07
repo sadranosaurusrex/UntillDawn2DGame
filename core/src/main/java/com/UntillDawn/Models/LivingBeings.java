@@ -9,7 +9,8 @@ public abstract class LivingBeings {
     protected float x, y;
     protected float speed;
     protected String imagePath;
-    protected float width = 64, height = 64;
+    public float width = 64;
+    public float height = 64;
 
     public LivingBeings(String imagePath, float x, float y, float speed) {
         this.imagePath = imagePath;

@@ -65,7 +65,7 @@ public class SigninMenu implements Screen {
         controller.registerSignupButton(registerButton, game);
         controller.registerRecoverPasswordButton(recoverPasswordButton, usernameField, securityAnswerField, messageLabel);
         controller.registerGuestLoginButton(guestLoginButton, game);
-        controller.registerExitButton(exitButton);
+        controller.registerExitButton(exitButton, game);
         controller.registerChangePasswordButton(changePasswordButton, game);
 
         table.add(new Label("Sign In", skin, "title")).padBottom(20).row();

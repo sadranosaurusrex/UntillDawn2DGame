@@ -46,7 +46,8 @@ public class PreGameMenuController {
             System.out.println("Duration Selection: " + gameDurationSelectionEnabled);
 
             // Proceed to next screen
-            game.setScreen(new GameScreen(game)); // replace with your actual screen class
+            game.prepareNewGame(new GameScreen(game));
+            game.setScreen(game.getGameScreen()); // replace with your actual screen class
             return false;
         });
     }

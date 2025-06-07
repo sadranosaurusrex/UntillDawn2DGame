@@ -9,12 +9,16 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.Input;
+import com.badlogic.gdx.math.Vector3;
 
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
 public class GameScreen implements Screen {
+    private final List<Bullet> bullets = new ArrayList<>();
+    private final float bulletSpeed = 500f;
 
     private final Main game;
     private SpriteBatch batch;
@@ -48,6 +52,11 @@ public class GameScreen implements Screen {
 
     @Override
     public void render(float delta) {
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
+            game.setScreen(new PauseMenu(game));
+            return;
+        }
+
         update(delta);
 
         Gdx.gl.glClearColor(0, 0, 0, 1);
@@ -61,6 +70,9 @@ public class GameScreen implements Screen {
         for (Enemy enemy : enemies) {
             enemy.render(batch);
         }
+        for (Bullet bullet : bullets) {
+            bullet.render(batch);
+        }
         batch.end();
     }
 
@@ -70,19 +82,48 @@ public class GameScreen implements Screen {
 
         hero.update(delta);
 
+        if (Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
+            float spawnX = hero.getX() + hero.width / 2f - 8;
+            float spawnY = hero.getY() + hero.height / 2f - 8;
+
+            Vector3 mouseScreen = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
+            camera.unproject(mouseScreen); // Convert to world coordinates
+
+            bullets.add(new Bullet("images/OIP.jpg", spawnX, spawnY, bulletSpeed, mouseScreen.x, mouseScreen.y));
+        }
+
+        // Update bullets and check for collision
+        Iterator<Bullet> bulletIter = bullets.iterator();
+        while (bulletIter.hasNext()) {
+            Bullet bullet = bulletIter.next();
+            bullet.update(delta);
+
+            if (bullet.isOutOfBounds(800, 480)) {
+                bulletIter.remove();
+                continue;
+            }
+
+            Iterator<Enemy> enemyIter = enemies.iterator();
+            while (enemyIter.hasNext()) {
+                Enemy enemy = enemyIter.next();
+                if (bullet.getBounds().overlaps(enemy.getBounds())) {
+                    enemyIter.remove();
+                    bulletIter.remove();
+                    game.getProfile().score += 3;
+                    break;
+                }
+            }
+        }
+
+        // Spawn enemies
         if (spawnTimer >= spawnInterval && roundTime < maxRoundTime) {
             spawnTimer = 0f;
             spawnEnemies();
         }
 
+        // Update enemies
         for (Enemy enemy : enemies) {
             enemy.update(delta);
-        }
-
-        Iterator<Enemy> iter = enemies.iterator();
-        while (iter.hasNext()) {
-            Enemy enemy = iter.next();
-            // Cleanup logic placeholder
         }
     }
 
@@ -98,7 +139,7 @@ public class GameScreen implements Screen {
             enemies.add(enemy);
         }
 
-        hero.setEnemies(enemies); // Refresh references
+        hero.setEnemies(enemies);
 
         if (roundTime >= 10 && roundTime % 10 < 0.1f) {
             spawnCount++;
@@ -117,6 +158,9 @@ public class GameScreen implements Screen {
         hero.dispose();
         for (Enemy enemy : enemies) {
             enemy.dispose();
+        }
+        for (Bullet bullet : bullets) {
+            bullet.dispose();
         }
     }
 }
