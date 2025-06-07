@@ -1,0 +1,10 @@
+{
+  "username": "Sadra",
+  "password": "12345.Six",
+  "securityWord": "purple",
+  "heroName": "Scarlett",
+  "heroTexture": "images/heroes/Scarlett.png",
+  "score": 0,
+  "kills": 0,
+  "survivalTime": 0.0
+}
